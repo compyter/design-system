@@ -1,0 +1,32 @@
+{
+  "name": "@hsdud/design-system",
+  "version": "0.0.0",
+  "private": true,
+  "description": "React, TypeScript, Storybook 기반의 개인용 디자인 시스템",
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.12.1",
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^10.5.5",
+    "@storybook/react-vite": "^10.5.5",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "storybook": "^10.5.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.1.5"
+  }
+}
