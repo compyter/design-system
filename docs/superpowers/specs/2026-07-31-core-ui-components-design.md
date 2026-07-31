@@ -133,9 +133,11 @@ type InputProps = React.ComponentPropsWithoutRef<"input"> & {
 };
 ```
 
-`invalid`가 true면 오류 스타일과 `aria-invalid="true"`를 적용한다. 명시적으로
-전달한 `id`, `aria-describedby`, `aria-invalid`, `required`가 있으면 FormField
-context 값보다 우선한다.
+`invalid`가 true면 오류 스타일과 `aria-invalid="true"`를 적용한다.
+FormField 밖에서는 모든 네이티브 접근성 속성을 그대로 사용한다. FormField
+안에서는 label 연결이 끊기지 않도록 context의 입력 ID를 사용하며, 사용자 지정
+ID가 필요하면 `FormField id`에 전달한다. `aria-describedby`, `aria-invalid`,
+`required`를 Input에 명시하면 해당 값은 context보다 우선한다.
 
 ### FormField
 
