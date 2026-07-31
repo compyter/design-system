@@ -10,7 +10,7 @@
   --ds-secondary: oklch(0.97 0 0);
   --ds-secondary-foreground: oklch(0.205 0 0);
   --ds-muted: oklch(0.97 0 0);
-  --ds-muted-foreground: oklch(0.556 0 0);
+  --ds-muted-foreground: oklch(0.5 0 0);
   --ds-danger: oklch(0.577 0.245 27.325);
   --ds-danger-foreground: oklch(0.985 0 0);
   --ds-border: oklch(0.922 0 0);
@@ -30,7 +30,7 @@
   --ds-muted: oklch(0.269 0 0);
   --ds-muted-foreground: oklch(0.708 0 0);
   --ds-danger: oklch(0.704 0.191 22.216);
-  --ds-danger-foreground: oklch(0.985 0 0);
+  --ds-danger-foreground: oklch(0.205 0 0);
   --ds-border: oklch(1 0 0 / 15%);
   --ds-input: oklch(1 0 0 / 20%);
   --ds-ring: oklch(0.556 0 0);
