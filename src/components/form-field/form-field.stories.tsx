@@ -44,7 +44,7 @@ export const Required: Story = {
   },
 };
 
-export const Error: Story = {
+export const ErrorState: Story = {
   name: "오류",
   args: {
     label: "이메일",
