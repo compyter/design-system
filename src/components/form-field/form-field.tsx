@@ -5,8 +5,8 @@ import {
   type ReactNode,
   useContext,
   useId,
-} from "react";
-import { cn } from "../../lib/cn";
+} from 'react';
+import { cn } from '../../lib/cn';
 
 type FormFieldContextValue = {
   controlId: string;
@@ -25,12 +25,12 @@ function hasRenderableContent(value: ReactNode) {
   return (
     value !== null &&
     value !== undefined &&
-    typeof value !== "boolean" &&
-    value !== ""
+    typeof value !== 'boolean' &&
+    value !== ''
   );
 }
 
-export type FormFieldProps = ComponentPropsWithoutRef<"div"> & {
+export type FormFieldProps = ComponentPropsWithoutRef<'div'> & {
   label: ReactNode;
   description?: ReactNode;
   error?: ReactNode;
@@ -59,7 +59,7 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
       ? `${controlId}-description`
       : undefined;
     const errorId = hasError ? `${controlId}-error` : undefined;
-    const describedBy = [descriptionId, errorId].filter(Boolean).join(" ");
+    const describedBy = [descriptionId, errorId].filter(Boolean).join(' ');
 
     return (
       <FormFieldContext.Provider
@@ -70,26 +70,26 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
           required,
         }}
       >
-        <div className={cn("grid gap-2", className)} ref={ref} {...props}>
+        <div className={cn('grid gap-2', className)} ref={ref} {...props}>
           <label
-            className="text-sm font-medium leading-none text-foreground"
+            className='text-sm font-medium leading-none text-foreground'
             htmlFor={controlId}
           >
             {label}
             {required ? (
-              <span aria-hidden="true" className="ml-1 text-danger">
+              <span aria-hidden='true' className='ml-1 text-danger'>
                 *
               </span>
             ) : null}
           </label>
           {children}
           {hasDescription ? (
-            <p className="text-sm text-muted-foreground" id={descriptionId}>
+            <p className='text-sm text-muted-foreground' id={descriptionId}>
               {description}
             </p>
           ) : null}
           {hasError ? (
-            <p className="text-sm text-danger" id={errorId} role="alert">
+            <p className='text-sm text-danger' id={errorId} role='alert'>
               {error}
             </p>
           ) : null}
@@ -99,4 +99,4 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
   },
 );
 
-FormField.displayName = "FormField";
+FormField.displayName = 'FormField';
