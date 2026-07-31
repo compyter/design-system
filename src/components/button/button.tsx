@@ -3,7 +3,7 @@ import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { cn } from "../../lib/cn";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
+  "relative inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -14,7 +14,8 @@ export const buttonVariants = cva(
         outline:
           "border border-border bg-background text-foreground shadow-sm hover:bg-muted",
         ghost: "text-foreground hover:bg-muted",
-        danger: "bg-danger text-danger-foreground shadow-sm hover:bg-danger/90",
+        danger:
+          "bg-danger text-danger-foreground shadow-sm hover:bg-danger-hover",
       },
       size: {
         sm: "h-8 px-3 text-xs",
@@ -29,10 +30,16 @@ export const buttonVariants = cva(
   },
 );
 
-export type ButtonProps = ComponentPropsWithoutRef<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    loading?: boolean;
-  };
+type ButtonVariantProps = VariantProps<typeof buttonVariants>;
+
+export type ButtonVariant = NonNullable<ButtonVariantProps["variant"]>;
+export type ButtonSize = NonNullable<ButtonVariantProps["size"]>;
+
+export type ButtonProps = ComponentPropsWithoutRef<"button"> & {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  loading?: boolean;
+};
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
@@ -40,19 +47,21 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) => (
     <button
-      aria-busy={loading || undefined}
+      {...props}
+      aria-busy={loading ? true : props["aria-busy"]}
       className={cn(buttonVariants({ size, variant }), className)}
       disabled={disabled || loading}
       ref={ref}
-      {...props}
     >
-      {loading ? (
-        <span
-          aria-hidden="true"
-          className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent"
-        />
-      ) : null}
-      {children}
+      <span className={cn("relative inline-flex", loading && "translate-x-3")}>
+        {loading ? (
+          <span
+            aria-hidden="true"
+            className="absolute right-full mr-2 size-4 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none"
+          />
+        ) : null}
+        {children}
+      </span>
     </button>
   ),
 );

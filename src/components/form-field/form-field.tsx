@@ -21,6 +21,15 @@ export function useFormFieldContext() {
   return useContext(FormFieldContext);
 }
 
+function hasRenderableContent(value: ReactNode) {
+  return (
+    value !== null &&
+    value !== undefined &&
+    typeof value !== "boolean" &&
+    value !== ""
+  );
+}
+
 export type FormFieldProps = ComponentPropsWithoutRef<"div"> & {
   label: ReactNode;
   description?: ReactNode;
@@ -44,8 +53,8 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
   ) => {
     const generatedId = useId();
     const controlId = id ?? `field-${generatedId}`;
-    const hasDescription = description !== null && description !== undefined;
-    const hasError = error !== null && error !== undefined;
+    const hasDescription = hasRenderableContent(description);
+    const hasError = hasRenderableContent(error);
     const descriptionId = hasDescription
       ? `${controlId}-description`
       : undefined;

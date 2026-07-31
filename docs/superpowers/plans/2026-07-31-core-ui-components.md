@@ -4,6 +4,10 @@
 > `superpowers:subagent-driven-development`(권장) 또는
 > `superpowers:executing-plans`를 사용한다. 진행 상태는 체크박스(`- [ ]`)로
 > 관리한다.
+>
+> **완료 기록:** 아래 코드 블록은 승인 당시의 초기 구현안이다. 실행 후 리뷰에서
+> 접근성 대비, loading 레이아웃, 공개 타입과 FormField 경계 처리를 보완했으므로
+> 최종 동작과 값은 현재 소스 코드 및 테스트를 기준으로 한다.
 
 **목표:** 시맨틱 디자인 토큰과 테스트 가능한 `Button`, `Input`, `FormField`
 컴포넌트를 만들고 Storybook과 패키지 공개 API에 연결한다.
@@ -44,7 +48,7 @@ class-variance-authority, Vitest, Testing Library
 - 사용: `ClassValue` from `clsx`
 - 제공: `cn(...inputs: ClassValue[]): string`
 
-- [ ] **1단계: 기존 기준선 확인**
+- [x] **1단계: 기존 기준선 확인**
 
 실행:
 
@@ -56,7 +60,7 @@ pnpm build-storybook
 
 예상 결과: 세 명령이 모두 종료 코드 0으로 끝난다.
 
-- [ ] **2단계: 스타일과 테스트 의존성 설치**
+- [x] **2단계: 스타일과 테스트 의존성 설치**
 
 실행:
 
@@ -68,7 +72,7 @@ pnpm add -D vitest jsdom @testing-library/react @testing-library/jest-dom @testi
 예상 결과: 런타임 의존성 3개와 테스트 개발 의존성이 `package.json`,
 `pnpm-lock.yaml`에 추가된다.
 
-- [ ] **3단계: Vitest 설정 추가**
+- [x] **3단계: Vitest 설정 추가**
 
 `package.json` scripts에 다음 두 항목을 추가한다.
 
@@ -98,7 +102,7 @@ import "@testing-library/jest-dom/vitest";
 
 `tsconfig.json`의 `include`에 `vitest.config.ts`를 추가한다.
 
-- [ ] **4단계: cn의 실패 테스트 작성**
+- [x] **4단계: cn의 실패 테스트 작성**
 
 `src/lib/cn.test.ts`:
 
@@ -119,7 +123,7 @@ describe("cn", () => {
 });
 ```
 
-- [ ] **5단계: 테스트가 올바른 이유로 실패하는지 확인**
+- [x] **5단계: 테스트가 올바른 이유로 실패하는지 확인**
 
 실행:
 
@@ -129,7 +133,7 @@ pnpm test src/lib/cn.test.ts
 
 예상 결과: `./cn` 모듈이 아직 없어 테스트가 실패한다.
 
-- [ ] **6단계: cn 최소 구현 작성**
+- [x] **6단계: cn 최소 구현 작성**
 
 `src/lib/cn.ts`:
 
@@ -142,7 +146,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 ```
 
-- [ ] **7단계: cn 테스트 통과 확인**
+- [x] **7단계: cn 테스트 통과 확인**
 
 실행:
 
@@ -152,7 +156,7 @@ pnpm test src/lib/cn.test.ts
 
 예상 결과: 테스트 2개가 통과한다.
 
-- [ ] **8단계: 작업 1 커밋**
+- [x] **8단계: 작업 1 커밋**
 
 ```bash
 git add package.json pnpm-lock.yaml tsconfig.json vitest.config.ts src/test/setup.ts src/lib/cn.ts src/lib/cn.test.ts
@@ -177,7 +181,7 @@ git commit -m "test: configure component test environment"
   `text-primary-foreground`, `border-border`, `ring-ring` 시맨틱 클래스
 - 제공: `.dark` 조상 클래스를 통한 dark 토큰
 
-- [ ] **1단계: Storybook 접근성 애드온 설치**
+- [x] **1단계: Storybook 접근성 애드온 설치**
 
 ```bash
 pnpm add -D @storybook/addon-a11y@^10.5.5
@@ -189,7 +193,7 @@ pnpm add -D @storybook/addon-a11y@^10.5.5
 addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
 ```
 
-- [ ] **2단계: 토큰을 사용하는 Storybook 스토리 작성**
+- [x] **2단계: 토큰을 사용하는 Storybook 스토리 작성**
 
 `src/foundations/tokens.stories.tsx`:
 
@@ -247,7 +251,7 @@ export const Dark: Story = {
 };
 ```
 
-- [ ] **3단계: 토큰 미정의 상태의 실패 확인**
+- [x] **3단계: 토큰 미정의 상태의 실패 확인**
 
 실행:
 
@@ -259,7 +263,7 @@ rg -F ".bg-primary{" storybook-static/assets -g "*.css"
 예상 결과: Storybook 빌드는 끝나지만 `bg-primary` 토큰이 아직 정의되지 않아
 두 번째 명령이 종료 코드 1로 실패한다.
 
-- [ ] **4단계: light/dark 디자인 토큰 구현**
+- [x] **4단계: light/dark 디자인 토큰 구현**
 
 `src/styles.css`를 다음 구조로 확장한다.
 
@@ -330,7 +334,7 @@ rg -F ".bg-primary{" storybook-static/assets -g "*.css"
 }
 ```
 
-- [ ] **5단계: 토큰 생성과 Storybook 빌드 확인**
+- [x] **5단계: 토큰 생성과 Storybook 빌드 확인**
 
 ```bash
 pnpm build-storybook
@@ -339,7 +343,7 @@ rg -F ".bg-primary{" storybook-static/assets -g "*.css"
 
 예상 결과: 두 명령이 종료 코드 0으로 끝난다.
 
-- [ ] **6단계: 작업 2 커밋**
+- [x] **6단계: 작업 2 커밋**
 
 ```bash
 git add package.json pnpm-lock.yaml .storybook/main.ts src/styles.css src/foundations/tokens.stories.tsx
@@ -363,7 +367,7 @@ git commit -m "feat: add semantic design tokens"
 - 사용: `cn`, `VariantProps<typeof buttonVariants>`
 - 제공: `Button`, `ButtonProps`, `buttonVariants`
 
-- [ ] **1단계: Button 실패 테스트 작성**
+- [x] **1단계: Button 실패 테스트 작성**
 
 `src/components/button/button.test.tsx`:
 
@@ -419,7 +423,7 @@ describe("Button", () => {
 });
 ```
 
-- [ ] **2단계: Button 테스트 실패 확인**
+- [x] **2단계: Button 테스트 실패 확인**
 
 ```bash
 pnpm test src/components/button/button.test.tsx
@@ -427,7 +431,7 @@ pnpm test src/components/button/button.test.tsx
 
 예상 결과: `./button` 모듈이 아직 없어 실패한다.
 
-- [ ] **3단계: Button 최소 구현 작성**
+- [x] **3단계: Button 최소 구현 작성**
 
 `src/components/button/button.tsx`:
 
@@ -507,7 +511,7 @@ export type { ButtonProps } from "./button";
 export * from "./components/button";
 ```
 
-- [ ] **4단계: Button 테스트 통과 확인**
+- [x] **4단계: Button 테스트 통과 확인**
 
 ```bash
 pnpm test src/components/button/button.test.tsx
@@ -515,7 +519,7 @@ pnpm test src/components/button/button.test.tsx
 
 예상 결과: 테스트 3개가 통과한다.
 
-- [ ] **5단계: Button Storybook 스토리 작성**
+- [x] **5단계: Button Storybook 스토리 작성**
 
 `src/components/button/button.stories.tsx`:
 
@@ -589,7 +593,7 @@ export const Disabled: Story = {
 };
 ```
 
-- [ ] **6단계: Button 검증과 커밋**
+- [x] **6단계: Button 검증과 커밋**
 
 ```bash
 pnpm test src/components/button/button.test.tsx
@@ -621,7 +625,7 @@ git commit -m "feat: add Button component"
 - FormField context:
   `{ controlId: string; describedBy?: string; invalid: boolean; required: boolean }`
 
-- [ ] **1단계: Input과 FormField 실패 테스트 작성**
+- [x] **1단계: Input과 FormField 실패 테스트 작성**
 
 `src/components/input/input.test.tsx`:
 
@@ -698,7 +702,7 @@ describe("FormField", () => {
 });
 ```
 
-- [ ] **2단계: Input과 FormField 테스트 실패 확인**
+- [x] **2단계: Input과 FormField 테스트 실패 확인**
 
 ```bash
 pnpm test src/components/input/input.test.tsx src/components/form-field/form-field.test.tsx
@@ -706,7 +710,7 @@ pnpm test src/components/input/input.test.tsx src/components/form-field/form-fie
 
 예상 결과: 두 구현 모듈이 아직 없어 실패한다.
 
-- [ ] **3단계: FormField context와 UI 구현**
+- [x] **3단계: FormField context와 UI 구현**
 
 `src/components/form-field/form-field.tsx`:
 
@@ -809,7 +813,7 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
 FormField.displayName = "FormField";
 ```
 
-- [ ] **4단계: Input 구현**
+- [x] **4단계: Input 구현**
 
 `src/components/input/input.tsx`:
 
@@ -864,7 +868,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 Input.displayName = "Input";
 ```
 
-- [ ] **5단계: export 파일 연결**
+- [x] **5단계: export 파일 연결**
 
 `src/components/input/index.ts`:
 
@@ -888,7 +892,7 @@ export * from "./components/form-field";
 export * from "./components/input";
 ```
 
-- [ ] **6단계: Input과 FormField 테스트 통과 확인**
+- [x] **6단계: Input과 FormField 테스트 통과 확인**
 
 ```bash
 pnpm test src/components/input/input.test.tsx src/components/form-field/form-field.test.tsx
@@ -896,7 +900,7 @@ pnpm test src/components/input/input.test.tsx src/components/form-field/form-fie
 
 예상 결과: 테스트 4개가 통과한다.
 
-- [ ] **7단계: Input과 FormField Storybook 스토리 작성**
+- [x] **7단계: Input과 FormField Storybook 스토리 작성**
 
 `src/components/input/input.stories.tsx`:
 
@@ -1011,7 +1015,7 @@ export const Disabled: Story = {
 };
 ```
 
-- [ ] **8단계: 작업 4 검증과 커밋**
+- [x] **8단계: 작업 4 검증과 커밋**
 
 ```bash
 pnpm test src/components/input/input.test.tsx src/components/form-field/form-field.test.tsx
@@ -1033,13 +1037,13 @@ git commit -m "feat: add Input and FormField components"
 - 사용: 작업 1~4의 모든 공개 API
 - 제공: 검증된 디자인 시스템 첫 배치
 
-- [ ] **1단계: 포맷 적용**
+- [x] **1단계: 포맷 적용**
 
 ```bash
 pnpm format
 ```
 
-- [ ] **2단계: 전체 테스트와 정적 검사 실행**
+- [x] **2단계: 전체 테스트와 정적 검사 실행**
 
 ```bash
 pnpm test
@@ -1052,7 +1056,7 @@ git diff --check
 예상 결과: 모든 명령이 종료 코드 0으로 끝난다. Storybook 정적 출력에는
 토큰, Button, Input, FormField 스토리가 포함된다.
 
-- [ ] **3단계: 공개 API 확인**
+- [x] **3단계: 공개 API 확인**
 
 ```bash
 rg -n 'Button|Input|FormField' src/index.ts
@@ -1062,7 +1066,7 @@ git status --short
 예상 결과: 세 컴포넌트가 `src/index.ts`에서 export되고 계획에 포함된 파일만
 변경되어 있다.
 
-- [ ] **4단계: 검증 중 발생한 최소 수정 커밋**
+- [x] **4단계: 검증 중 발생한 최소 수정 커밋**
 
 검증 과정에서 포맷이나 lint 수정이 생겼을 때만 실행한다.
 
