@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Input } from "../input";
-import { FormField } from "./form-field";
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Input } from '../input';
+import { FormField } from './form-field';
 
 const meta = {
-  title: "컴포넌트/FormField",
+  title: '컴포넌트/FormField',
   component: FormField,
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   decorators: [
     (Story) => (
-      <div className="w-80">
+      <div className='w-80'>
         <Story />
       </div>
     ),
@@ -19,44 +19,44 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  name: "기본",
+  name: '기본',
   args: {
-    label: "이름",
-    children: <Input placeholder="이름을 입력하세요." />,
+    label: '이름',
+    children: <Input placeholder='이름을 입력하세요.' />,
   },
 };
 
 export const Description: Story = {
-  name: "설명",
+  name: '설명',
   args: {
-    label: "이메일",
-    description: "업무용 이메일을 입력하세요.",
-    children: <Input type="email" />,
+    label: '이메일',
+    description: '업무용 이메일을 입력하세요.',
+    children: <Input type='email' />,
   },
 };
 
 export const Required: Story = {
-  name: "필수",
+  name: '필수',
   args: {
-    label: "이메일",
+    label: '이메일',
     required: true,
-    children: <Input type="email" />,
+    children: <Input type='email' />,
   },
 };
 
 export const ErrorState: Story = {
-  name: "오류",
+  name: '오류',
   args: {
-    label: "이메일",
-    error: "올바른 이메일을 입력하세요.",
-    children: <Input defaultValue="invalid" type="email" />,
+    label: '이메일',
+    error: '올바른 이메일을 입력하세요.',
+    children: <Input defaultValue='invalid' type='email' />,
   },
 };
 
 export const Disabled: Story = {
-  name: "비활성화",
+  name: '비활성화',
   args: {
-    label: "이름",
-    children: <Input disabled value="홍길동" />,
+    label: '이름',
+    children: <Input disabled value='홍길동' />,
   },
 };
