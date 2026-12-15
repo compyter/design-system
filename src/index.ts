@@ -11,6 +11,7 @@ export * from './components/dropdown-menu';
 export * from './components/empty-state';
 export * from './components/form-field';
 export * from './components/input';
+export * from './components/link';
 export * from './components/popover';
 export * from './components/progress';
 export * from './components/radio-group';

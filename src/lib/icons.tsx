@@ -40,3 +40,7 @@ export function ChevronUpIcon(props: IconProps) {
 export function CloseIcon(props: IconProps) {
   return <Icon {...props} d='m4 4 8 8m0-8-8 8' />;
 }
+
+export function ExternalLinkIcon(props: IconProps) {
+  return <Icon {...props} d='M6.5 3.5h-3v9h9v-3M9.5 3h3.5v3.5M13 3 7.5 8.5' />;
+}
