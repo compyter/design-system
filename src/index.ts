@@ -17,4 +17,5 @@ export * from './components/separator';
 export * from './components/skeleton';
 export * from './components/spinner';
 export * from './components/textarea';
+export * from './components/toast';
 export * from './components/tooltip';
