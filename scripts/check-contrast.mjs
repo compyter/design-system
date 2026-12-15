@@ -24,9 +24,9 @@ const rules = [
       'secondary-hover': ['secondary-foreground'],
       danger: ['danger-foreground'],
       'danger-hover': ['danger-foreground'],
-      'danger-subtle': ['danger'],
-      'success-subtle': ['success'],
-      'warning-subtle': ['warning'],
+      'danger-subtle': ['danger', 'foreground'],
+      'success-subtle': ['success', 'foreground'],
+      'warning-subtle': ['warning', 'foreground'],
     },
   },
   {
