@@ -4,6 +4,36 @@ React, TypeScript, Storybook 기반의 개인용 디자인 시스템입니다.
 
 `pnpm storybook`을 실행하면 모든 컴포넌트를 확인할 수 있습니다.
 
+## 디자인 방향
+
+어느 서비스에 넣어도 내용보다 먼저 눈에 띄지 않게 만듭니다.
+
+- 파랑은 누를 수 있는 것과 선택된 것에만 씁니다.
+- 구역은 여백과 한 줄 테두리로 나눕니다. 그림자는 화면 위에 뜨는 요소에만 씁니다.
+- 위계는 글자 크기와 굵기로 만듭니다.
+- 상태는 색과 글자를 함께 씁니다.
+
+전체 규칙과 색상 값은
+[범용 디자인 방향](docs/superpowers/specs/2026-12-15-universal-design-direction.md)에
+있습니다. Storybook의 `기반/디자인 토큰`에서 토큰을, `예시/주문 관리`에서
+컴포넌트를 조합한 화면을 볼 수 있습니다.
+
+## 스타일 불러오기
+
+앱의 진입점에서 CSS 파일 두 개를 불러옵니다.
+
+```ts
+import './src/fonts.css';
+import './src/styles.css';
+```
+
+`src/styles.css`에는 Tailwind CSS v4와 토큰이 들어 있습니다. 앱의 빌드에도
+Tailwind CSS v4가 필요합니다.
+
+`src/fonts.css`는 Pretendard를 불러옵니다. 화면에 나온 글자가 들어 있는 조각만
+내려받습니다. 앱에서 이미 Pretendard를 불러오거나 시스템 글꼴을 쓰려면 이 파일을
+빼세요.
+
 ## 컴포넌트
 
 - 입력: `Input`, `Textarea`, `Checkbox`, `Select`
@@ -73,14 +103,43 @@ document.documentElement.classList.toggle('dark', isDark);
 
 Storybook에서는 도구 모음의 테마 메뉴로 라이트와 다크를 전환합니다.
 
-## Tailwind CSS
+## 브랜드에 맞추기
 
-Tailwind CSS v4가 Storybook의 Vite 빌더에 연결되어 있습니다.
-`src/styles.css`는 모든 스토리에 전역으로 적용되며, 컴포넌트와 스토리에서
-Tailwind 유틸리티 클래스를 바로 사용할 수 있습니다.
+`src/styles.css`를 불러온 뒤에 primary와 selected 계열 토큰을 덮어씁니다. 포커스
+색인 `--ds-ring`은 `--ds-primary`를 따라갑니다.
+
+```css
+:root {
+  --ds-primary: #1b614a;
+  --ds-primary-hover: #154e3b;
+  --ds-primary-foreground: #ffffff;
+  --ds-selected: #e5f0eb;
+  --ds-selected-foreground: #14503c;
+}
+
+.dark {
+  --ds-primary: #7cc7a9;
+  --ds-primary-hover: #98d4bc;
+  --ds-primary-foreground: #0c2a1f;
+  --ds-selected: #213a30;
+  --ds-selected-foreground: #a5dec7;
+}
+```
+
+`pnpm check:contrast`는 `src/styles.css`의 색상 조합을 라이트와 다크에서 모두
+검사합니다. 글자가 4.5:1보다 낮거나, 조작 요소의 경계와 포커스가 3:1보다 낮으면
+실패합니다. 새 색상 토큰을 추가하면 `scripts/check-contrast.mjs`의 `rules`에도
+조합을 추가합니다.
+
+## 토큰으로 화면 만들기
+
+색상은 토큰 클래스로, 글자는 역할 클래스로 지정합니다. `bg-blue-600`처럼 값이
+고정된 클래스는 다크 모드와 브랜드 변경을 따라가지 않습니다.
 
 ```tsx
-<button className="rounded-md bg-blue-600 px-4 py-2 font-medium text-white">
-  버튼
-</button>
+<section className='rounded-lg border border-border bg-card p-5'>
+  <h2 className='text-heading'>이번 달 정산</h2>
+  <p className='text-caption text-muted-foreground'>12월 31일에 입금됩니다.</p>
+  <p className='text-title tabular-nums'>1,284,000원</p>
+</section>
 ```

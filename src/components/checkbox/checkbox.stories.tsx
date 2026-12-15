@@ -7,7 +7,7 @@ const meta = {
   component: Checkbox,
   tags: ['autodocs'],
   args: {
-    'aria-label': '알림 받기',
+    'aria-label': '배송 알림 받기',
   },
 } satisfies Meta<typeof Checkbox>;
 
@@ -50,9 +50,9 @@ export const Disabled: Story = {
 export const WithLabel: Story = {
   name: 'label과 함께 사용',
   render: () => (
-    <label className='flex items-center gap-2 text-sm text-foreground'>
+    <label className='flex items-center gap-2'>
       <Checkbox />
-      알림 받기
+      배송 알림 받기
     </label>
   ),
 };

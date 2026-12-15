@@ -7,8 +7,8 @@ const meta = {
   component: Textarea,
   tags: ['autodocs'],
   args: {
-    'aria-label': '소개',
-    placeholder: '소개를 입력하세요.',
+    'aria-label': '배송 요청 사항',
+    placeholder: '문 앞에 놓아 주세요.',
   },
   decorators: [
     (Story) => (
@@ -29,7 +29,7 @@ export const Default: Story = {
 export const Invalid: Story = {
   name: '오류',
   args: {
-    defaultValue: '잘못된 값',
+    defaultValue: '부재 시 연락 주세요. 공동 현관 비밀번호는',
     invalid: true,
   },
 };
@@ -44,7 +44,7 @@ export const Disabled: Story = {
 export const InFormField: Story = {
   name: 'FormField와 함께 사용',
   render: () => (
-    <FormField description='200자 이내로 입력하세요.' label='소개' required>
+    <FormField description='배송 기사에게 전달됩니다.' label='배송 요청 사항'>
       <Textarea />
     </FormField>
   ),
