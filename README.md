@@ -14,8 +14,8 @@ React, TypeScript, Storybook 기반의 개인용 디자인 시스템입니다.
 - 상태는 색과 글자를 함께 씁니다.
 
 전체 규칙과 색상 값은 [범용 디자인 방향](docs/design-direction.md)에 있습니다.
-Storybook의 `기반/디자인 토큰`에서 토큰을, `예시/주문 관리`에서 컴포넌트를 조합한
-화면을 볼 수 있습니다.
+Storybook의 `기반/디자인 토큰`에서 토큰을, `예시`에서 컴포넌트를 조합한 화면을 볼 수
+있습니다.
 
 ## 설치
 
@@ -77,13 +77,15 @@ import './app.css';
 
 ## 컴포넌트
 
-- 입력: `Input`, `Textarea`, `Checkbox`, `Select`
+- 입력: `Input`, `Textarea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`
 - 입력 구성: `FormField`
-- 동작: `Button`
-- 표시: `Card`, `Badge`
-- 오버레이: `Dialog`
+- 동작과 탐색: `Button`, `Link`, `Tabs`, `Accordion`, `Breadcrumb`, `Pagination`
+- 오버레이: `Dialog`, `AlertDialog`, `DropdownMenu`, `Popover`, `Tooltip`
+- 상태 표시: `Alert`, `Toast`, `Badge`, `Progress`, `Spinner`, `Skeleton`, `EmptyState`
+- 표시: `Card`, `Table`, `Avatar`, `Separator`
 
-`Checkbox`, `Select`, `Dialog`는 Radix Primitives를 감싼 컴포넌트입니다.
+`Toast`는 앱을 `ToastProvider`로 감싼 뒤 `useToast()`로 띄웁니다. 동작이 복잡한
+컴포넌트는 Radix Primitives를 감싸 만들었습니다.
 
 ## 사용 예시
 
