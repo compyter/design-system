@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CloseIcon } from '../../lib/icons';
 import { Button } from '../button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '../dropdown-menu';
 import { Tooltip } from './tooltip';
 
 const meta = {
@@ -62,4 +68,23 @@ export const LongText: Story = {
       '구매가 확정된 주문만 더한 금액입니다. 반품 중인 주문은 처리가 끝난 뒤에 반영됩니다.',
     side: 'bottom',
   },
+};
+
+export const WithMenu: Story = {
+  name: '메뉴 버튼',
+  args: {
+    content: '인쇄, 보관, 삭제',
+    children: <Button variant='outline'>주문 관리</Button>,
+  },
+  render: ({ children, ...args }) => (
+    <DropdownMenu>
+      <Tooltip {...args}>
+        <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
+      </Tooltip>
+      <DropdownMenuContent>
+        <DropdownMenuItem>주문서 인쇄</DropdownMenuItem>
+        <DropdownMenuItem>주문 보관</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
 };

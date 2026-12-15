@@ -1,7 +1,13 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { Button } from '../button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '../dropdown-menu';
 import { Tooltip } from '.';
 
 describe('Tooltip', () => {
@@ -67,5 +73,54 @@ describe('Tooltip', () => {
     expect(screen.getByRole('tooltip')).toHaveTextContent(
       '모든 결제 내역을 봅니다.',
     );
+  });
+
+  describe('메뉴 버튼에 붙이면', () => {
+    function renderMenu() {
+      render(
+        <DropdownMenu>
+          <Tooltip content='인쇄, 보관, 삭제'>
+            <DropdownMenuTrigger asChild>
+              <Button>주문 관리</Button>
+            </DropdownMenuTrigger>
+          </Tooltip>
+          <DropdownMenuContent>
+            <DropdownMenuItem>주문서 인쇄</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>,
+      );
+      return screen.getByRole('button', { name: '주문 관리' });
+    }
+
+    it('마우스로 항목을 골라 메뉴를 닫아도 다시 열리지 않는다', async () => {
+      const user = userEvent.setup();
+      const button = renderMenu();
+
+      await user.click(button);
+      await user.click(screen.getByRole('menuitem', { name: '주문서 인쇄' }));
+
+      await waitFor(() => expect(button).toHaveFocus());
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('키보드로 메뉴를 닫아도 다시 열리지 않고 Tab으로 오면 열린다', async () => {
+      const user = userEvent.setup();
+      const button = renderMenu();
+
+      await user.tab();
+      expect(screen.getByRole('tooltip')).toBeInTheDocument();
+
+      await user.keyboard('{Enter}');
+      await screen.findByRole('menu');
+      await user.keyboard('{Escape}');
+
+      await waitFor(() => expect(button).toHaveFocus());
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+
+      await user.tab();
+      await user.tab({ shift: true });
+      expect(button).toHaveFocus();
+      expect(screen.getByRole('tooltip')).toBeInTheDocument();
+    });
   });
 });
