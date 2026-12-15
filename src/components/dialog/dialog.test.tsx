@@ -1,10 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Button } from '../button';
+import { Input } from '../input';
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -12,6 +14,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '.';
+
+afterEach(() => vi.restoreAllMocks());
+
+function overflowContent() {
+  vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockReturnValue(900);
+  vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(300);
+}
 
 describe('Dialog', () => {
   it('제목과 설명을 가진 dialog를 열고 Escape로 닫으면 trigger로 포커스를 돌려준다', async () => {
@@ -96,5 +105,69 @@ describe('Dialog', () => {
     await user.click(cancel);
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('넘치는 글은 본문에 포커스해 키보드로 스크롤할 수 있다', async () => {
+    const user = userEvent.setup();
+    const ref = createRef<HTMLDivElement>();
+    overflowContent();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>이용약관</DialogTitle>
+          <DialogBody ref={ref}>
+            <p>이용자는 관련 법령을 지켜야 합니다.</p>
+          </DialogBody>
+          <DialogFooter>
+            <Button>확인</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>,
+    );
+
+    expect(ref.current).toHaveTextContent(
+      '이용자는 관련 법령을 지켜야 합니다.',
+    );
+    expect(ref.current).toHaveFocus();
+
+    await user.tab();
+    expect(screen.getByRole('button', { name: '확인' })).toHaveFocus();
+
+    await user.tab({ shift: true });
+    expect(ref.current).toHaveFocus();
+  });
+
+  it('넘치는 본문에 입력이 있으면 첫 입력에 포커스한다', () => {
+    overflowContent();
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>상품 등록</DialogTitle>
+          <DialogBody>
+            <Input aria-label='상품 이름' />
+          </DialogBody>
+        </DialogContent>
+      </Dialog>,
+    );
+
+    expect(screen.getByRole('textbox', { name: '상품 이름' })).toHaveFocus();
+  });
+
+  it('넘치지 않는 본문에는 포커스하지 않는다', () => {
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>공지</DialogTitle>
+          <DialogBody>
+            <p>점검이 끝났습니다.</p>
+          </DialogBody>
+          <DialogFooter>
+            <Button>확인</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>,
+    );
+
+    expect(screen.getByRole('button', { name: '확인' })).toHaveFocus();
   });
 });
