@@ -33,7 +33,7 @@ export const Default: Story = {
         <CardTitle as='h2'>프로 요금제</CardTitle>
         <CardDescription>다음 결제일은 1월 1일입니다.</CardDescription>
       </CardHeader>
-      <CardContent>팀원을 10명까지 초대할 수 있습니다.</CardContent>
+      <CardContent>구성원을 10명까지 초대할 수 있습니다.</CardContent>
       <CardFooter>
         <Button>요금제 변경</Button>
         <Button variant='outline'>해지</Button>

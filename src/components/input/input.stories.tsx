@@ -6,8 +6,8 @@ const meta = {
   component: Input,
   tags: ['autodocs'],
   args: {
-    'aria-label': '이름',
-    placeholder: '이름을 입력하세요.',
+    'aria-label': '받는 사람',
+    placeholder: '받는 사람의 이름',
   },
   decorators: [
     (Story) => (
@@ -28,7 +28,8 @@ export const Default: Story = {
 export const Invalid: Story = {
   name: '오류',
   args: {
-    defaultValue: '잘못된 값',
+    'aria-label': '연락처',
+    defaultValue: '010-1234',
     invalid: true,
   },
 };
@@ -36,6 +37,7 @@ export const Invalid: Story = {
 export const Disabled: Story = {
   name: '비활성화',
   args: {
+    defaultValue: '김서연',
     disabled: true,
   },
 };

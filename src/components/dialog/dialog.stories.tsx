@@ -27,17 +27,19 @@ export const Default: Story = {
   render: (args) => (
     <Dialog {...args}>
       <DialogTrigger asChild>
-        <Button variant='danger'>문서 삭제</Button>
+        <Button variant='outline'>구성원 내보내기</Button>
       </DialogTrigger>
       <DialogContent>
-        <DialogTitle>문서를 삭제할까요?</DialogTitle>
-        <DialogDescription>삭제하면 되돌릴 수 없습니다.</DialogDescription>
+        <DialogTitle>박도윤 님을 내보낼까요?</DialogTitle>
+        <DialogDescription>
+          내보낸 구성원은 이 스토어의 주문과 설정을 볼 수 없습니다.
+        </DialogDescription>
         <DialogFooter>
           <DialogClose asChild>
             <Button variant='outline'>취소</Button>
           </DialogClose>
           <DialogClose asChild>
-            <Button variant='danger'>삭제</Button>
+            <Button variant='danger'>내보내기</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>
@@ -50,10 +52,10 @@ export const WithForm: Story = {
   render: (args) => (
     <Dialog {...args}>
       <DialogTrigger asChild>
-        <Button>팀원 초대</Button>
+        <Button>구성원 초대</Button>
       </DialogTrigger>
       <DialogContent>
-        <DialogTitle>팀원 초대</DialogTitle>
+        <DialogTitle>구성원 초대</DialogTitle>
         <FormField label='이메일' required>
           <Input type='email' />
         </FormField>
@@ -87,7 +89,7 @@ export const LongContent: Story = {
         <DialogTitle>이용약관</DialogTitle>
         <DialogDescription>서비스 이용 조건을 안내합니다.</DialogDescription>
         {Array.from({ length: 30 }, (_, index) => index + 1).map((article) => (
-          <p className='text-sm' key={article}>
+          <p key={article}>
             제{article}조. 이용자는 서비스를 이용하면서 관련 법령과 이 약관의
             내용을 지켜야 합니다.
           </p>
