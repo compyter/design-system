@@ -3,7 +3,7 @@ import { useFormFieldContext } from './form-field';
 
 type FormFieldControlProps = Pick<
   AriaAttributes,
-  'aria-describedby' | 'aria-invalid'
+  'aria-describedby' | 'aria-invalid' | 'aria-label' | 'aria-labelledby'
 > & {
   id?: string;
   invalid?: boolean;
@@ -13,6 +13,8 @@ type FormFieldControlProps = Pick<
 export function useFormFieldControl({
   'aria-describedby': ariaDescribedBy,
   'aria-invalid': ariaInvalid,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   id,
   invalid,
   required,
@@ -31,6 +33,7 @@ export function useFormFieldControl({
       id: field?.controlId ?? id,
     },
     isInvalid,
+    labelId: ariaLabelledBy ?? (ariaLabel ? undefined : field?.labelId),
     required: required ?? field?.required,
   };
 }

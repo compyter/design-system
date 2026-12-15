@@ -12,6 +12,7 @@ type FormFieldContextValue = {
   controlId: string;
   describedBy?: string;
   invalid: boolean;
+  labelId: string;
   required: boolean;
 };
 
@@ -53,6 +54,7 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
   ) => {
     const generatedId = useId();
     const controlId = id ?? `field-${generatedId}`;
+    const labelId = `${controlId}-label`;
     const hasDescription = hasRenderableContent(description);
     const hasError = hasRenderableContent(error);
     const descriptionId = hasDescription
@@ -67,11 +69,16 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
           controlId,
           describedBy: describedBy || undefined,
           invalid: hasError,
+          labelId,
           required,
         }}
       >
         <div className={cn('grid gap-1.5', className)} ref={ref} {...props}>
-          <label className='text-label text-foreground' htmlFor={controlId}>
+          <label
+            className='text-label text-foreground'
+            htmlFor={controlId}
+            id={labelId}
+          >
             {label}
             {required ? (
               <span aria-hidden='true' className='ml-1 text-danger'>
