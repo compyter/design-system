@@ -27,7 +27,7 @@
         "noLabelWithoutControl": {
           "level": "error",
           "options": {
-            "inputComponents": ["Checkbox"]
+            "inputComponents": ["Checkbox", "RadioGroupItem", "Switch"]
           }
         }
       }
