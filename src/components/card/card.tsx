@@ -8,7 +8,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     <div
       {...props}
       className={cn(
-        'flex flex-col gap-6 rounded-lg border border-border bg-card py-6 text-card-foreground shadow-sm',
+        'flex flex-col gap-4 rounded-lg border border-border bg-card py-5 text-body text-card-foreground',
         className,
       )}
       ref={ref}
@@ -22,7 +22,7 @@ export type CardHeaderProps = ComponentPropsWithoutRef<'div'>;
 
 export const CardHeader = forwardRef<HTMLDivElement, CardHeaderProps>(
   ({ className, ...props }, ref) => (
-    <div {...props} className={cn('grid gap-2 px-6', className)} ref={ref} />
+    <div {...props} className={cn('grid gap-1 px-5', className)} ref={ref} />
   ),
 );
 
@@ -34,11 +34,7 @@ export type CardTitleProps = ComponentPropsWithoutRef<'h3'> & {
 
 export const CardTitle = forwardRef<HTMLHeadingElement, CardTitleProps>(
   ({ as: Heading = 'h3', className, ...props }, ref) => (
-    <Heading
-      {...props}
-      className={cn('text-lg font-semibold leading-tight', className)}
-      ref={ref}
-    />
+    <Heading {...props} className={cn('text-heading', className)} ref={ref} />
   ),
 );
 
@@ -52,7 +48,7 @@ export const CardDescription = forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     {...props}
-    className={cn('text-sm text-muted-foreground', className)}
+    className={cn('text-body text-muted-foreground', className)}
     ref={ref}
   />
 ));
@@ -63,7 +59,7 @@ export type CardContentProps = ComponentPropsWithoutRef<'div'>;
 
 export const CardContent = forwardRef<HTMLDivElement, CardContentProps>(
   ({ className, ...props }, ref) => (
-    <div {...props} className={cn('px-6', className)} ref={ref} />
+    <div {...props} className={cn('px-5', className)} ref={ref} />
   ),
 );
 
@@ -75,7 +71,7 @@ export const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(
   ({ className, ...props }, ref) => (
     <div
       {...props}
-      className={cn('flex flex-wrap items-center gap-2 px-6', className)}
+      className={cn('flex flex-wrap items-center gap-2 px-5', className)}
       ref={ref}
     />
   ),

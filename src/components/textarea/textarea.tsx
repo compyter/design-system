@@ -20,7 +20,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         {...fieldProps}
         className={cn(
           controlVariants({ invalid: isInvalid }),
-          'block min-h-20',
+          'block min-h-20 py-2',
           className,
         )}
         ref={ref}

@@ -3,18 +3,20 @@ import { type ComponentPropsWithoutRef, forwardRef } from 'react';
 import { cn } from '../../lib/cn';
 
 export const badgeVariants = cva(
-  'inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium',
+  'inline-flex items-center whitespace-nowrap rounded-sm border border-transparent px-1.5 py-0.5 text-xs font-semibold',
   {
     variants: {
       variant: {
-        primary: 'border-transparent bg-primary text-primary-foreground',
-        secondary: 'border-transparent bg-secondary text-secondary-foreground',
+        primary: 'bg-selected text-selected-foreground',
+        secondary: 'bg-muted text-muted-foreground',
         outline: 'border-border text-foreground',
-        danger: 'border-transparent bg-danger text-danger-foreground',
+        success: 'bg-success-subtle text-success',
+        warning: 'bg-warning-subtle text-warning',
+        danger: 'bg-danger-subtle text-danger',
       },
     },
     defaultVariants: {
-      variant: 'primary',
+      variant: 'secondary',
     },
   },
 );

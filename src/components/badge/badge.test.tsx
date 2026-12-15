@@ -6,7 +6,7 @@ import { Badge, type BadgeVariant } from '.';
 describe('Badge', () => {
   it('공개 variant 타입을 제공한다', () => {
     expectTypeOf<BadgeVariant>().toEqualTypeOf<
-      'primary' | 'secondary' | 'outline' | 'danger'
+      'primary' | 'secondary' | 'outline' | 'success' | 'warning' | 'danger'
     >();
   });
 
@@ -22,15 +22,19 @@ describe('Badge', () => {
     expect(ref.current).toBe(screen.getByText('완료'));
   });
 
-  it('기본 variant는 primary이며 요청한 variant로 바꾼다', () => {
+  it('기본 variant는 secondary이며 요청한 variant로 바꾼다', () => {
     render(
       <>
-        <Badge>기본</Badge>
-        <Badge variant='danger'>실패</Badge>
+        <Badge>완료</Badge>
+        <Badge variant='success'>배송 중</Badge>
+        <Badge variant='warning'>결제 대기</Badge>
+        <Badge variant='danger'>결제 실패</Badge>
       </>,
     );
 
-    expect(screen.getByText('기본')).toHaveClass('bg-primary');
-    expect(screen.getByText('실패')).toHaveClass('bg-danger');
+    expect(screen.getByText('완료')).toHaveClass('bg-muted');
+    expect(screen.getByText('배송 중')).toHaveClass('bg-success-subtle');
+    expect(screen.getByText('결제 대기')).toHaveClass('bg-warning-subtle');
+    expect(screen.getByText('결제 실패')).toHaveClass('bg-danger-subtle');
   });
 });

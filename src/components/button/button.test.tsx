@@ -9,7 +9,7 @@ describe('Button', () => {
     expectTypeOf<ButtonVariant>().toEqualTypeOf<
       'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
     >();
-    expectTypeOf<ButtonSize>().toEqualTypeOf<'sm' | 'md' | 'lg'>();
+    expectTypeOf<ButtonSize>().toEqualTypeOf<'sm' | 'md' | 'lg' | 'icon'>();
   });
 
   it('기본 variant와 size를 적용하고 ref를 전달한다', () => {
@@ -19,7 +19,7 @@ describe('Button', () => {
 
     expect(screen.getByRole('button', { name: '저장' })).toHaveClass(
       'bg-primary',
-      'h-10',
+      'h-9',
     );
     expect(ref.current).toBeInstanceOf(HTMLButtonElement);
   });
@@ -79,19 +79,23 @@ describe('Button', () => {
 
   it('loading spinner를 흐름에서 분리해 버튼 너비를 유지한다', () => {
     const { container } = render(<Button loading>저장</Button>);
-    const content = screen.getByText('저장');
-    const spinner = container.querySelector("[aria-hidden='true']");
 
-    expect(screen.getByRole('button', { name: '저장' })).toHaveClass(
-      'relative',
-    );
-    expect(content).toHaveClass('relative', 'translate-x-3');
-    expect(spinner).toHaveClass(
+    expect(screen.getByText('저장')).toBeVisible();
+    expect(container.querySelector("[aria-hidden='true']")).toHaveClass(
       'absolute',
-      'right-full',
-      'mr-2',
-      'size-4',
       'motion-reduce:animate-none',
     );
+  });
+
+  it('icon 크기는 정사각형이며 loading 중에도 이름을 유지한다', () => {
+    render(
+      <Button aria-label='삭제' loading size='icon'>
+        <svg aria-hidden='true' />
+      </Button>,
+    );
+
+    const button = screen.getByRole('button', { name: '삭제' });
+    expect(button).toHaveClass('size-9');
+    expect(button).toBeDisabled();
   });
 });

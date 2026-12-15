@@ -30,25 +30,27 @@ export type DialogContentProps = Omit<
 export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
   ({ children, className, closeLabel = '닫기', ...props }, ref) => (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className='fixed inset-0 z-50 bg-background/80' />
+      <DialogPrimitive.Overlay className='fixed inset-0 z-50 bg-overlay' />
       <DialogPrimitive.Content
         {...props}
         className={cn(
-          'fixed inset-0 z-50 m-auto grid h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg grid-cols-1 gap-4 overflow-y-auto rounded-lg border border-border bg-card p-6 text-card-foreground shadow-md focus-visible:outline-none',
+          'fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg flex-col gap-4 overflow-y-auto rounded-lg border border-border bg-card p-6 text-body text-card-foreground shadow-lg outline-none *:shrink-0',
           className,
         )}
         ref={ref}
       >
         {children}
-        <DialogPrimitive.Close
-          aria-label={closeLabel}
-          className={cn(
-            buttonVariants({ size: 'sm', variant: 'ghost' }),
-            'absolute top-5 right-5 size-8 px-0',
-          )}
-        >
-          <CloseIcon />
-        </DialogPrimitive.Close>
+        <div className='sticky -top-1 z-10 order-first -mt-1 -mb-3 flex h-0 justify-end'>
+          <DialogPrimitive.Close
+            aria-label={closeLabel}
+            className={cn(
+              buttonVariants({ size: 'icon', variant: 'ghost' }),
+              '-mr-1 size-8 bg-card',
+            )}
+          >
+            <CloseIcon />
+          </DialogPrimitive.Close>
+        </div>
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   ),
@@ -64,7 +66,7 @@ export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(
   ({ className, ...props }, ref) => (
     <DialogPrimitive.Title
       {...props}
-      className={cn('pr-8 text-lg font-semibold leading-tight', className)}
+      className={cn('pr-8 text-heading', className)}
       ref={ref}
     />
   ),
@@ -82,7 +84,7 @@ export const DialogDescription = forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     {...props}
-    className={cn('text-sm text-muted-foreground', className)}
+    className={cn('text-body text-muted-foreground', className)}
     ref={ref}
   />
 ));
