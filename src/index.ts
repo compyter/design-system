@@ -6,4 +6,5 @@ export * from './components/dialog';
 export * from './components/form-field';
 export * from './components/input';
 export * from './components/select';
+export * from './components/spinner';
 export * from './components/textarea';
