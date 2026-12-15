@@ -36,3 +36,7 @@ export function ChevronDownIcon(props: IconProps) {
 export function ChevronUpIcon(props: IconProps) {
   return <Icon {...props} d='m4 10 4-4 4 4' />;
 }
+
+export function CloseIcon(props: IconProps) {
+  return <Icon {...props} d='m4 4 8 8m0-8-8 8' />;
+}
