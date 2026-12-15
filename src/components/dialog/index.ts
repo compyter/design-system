@@ -1,4 +1,5 @@
 export type {
+  DialogBodyProps,
   DialogCloseProps,
   DialogContentProps,
   DialogDescriptionProps,
@@ -9,6 +10,7 @@ export type {
 } from './dialog';
 export {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
