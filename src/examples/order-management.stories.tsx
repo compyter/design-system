@@ -21,6 +21,12 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   Textarea,
 } from '..';
 import { cn } from '../lib/cn';
@@ -152,37 +158,29 @@ function NewOrderDialog({
 function OrderTable({ orders }: { orders: Order[] }) {
   return (
     <Card className='overflow-hidden py-0'>
-      <table className='w-full'>
-        <thead className='bg-muted text-left text-caption text-muted-foreground'>
-          <tr>
-            <th className='px-4 py-2 font-medium' scope='col'>
-              주문자
-            </th>
-            <th className='px-4 py-2 font-medium' scope='col'>
-              상태
-            </th>
-            <th className='px-4 py-2 text-right font-medium' scope='col'>
-              금액
-            </th>
-          </tr>
-        </thead>
-        <tbody>
+      <Table caption='주문 목록' captionHidden>
+        <TableHeader>
+          <TableRow>
+            <TableHead>주문자</TableHead>
+            <TableHead>상태</TableHead>
+            <TableHead numeric>금액</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {orders.map(({ amount, customer, id, item, status }) => (
-            <tr className='border-border border-t' key={id}>
-              <td className='px-4 py-2'>
+            <TableRow key={id}>
+              <TableHead scope='row'>
                 <div className='font-semibold'>{customer}</div>
                 <div className='text-caption text-muted-foreground'>{item}</div>
-              </td>
-              <td className='px-4 py-2'>
+              </TableHead>
+              <TableCell>
                 <Badge variant={statusVariants[status]}>{status}</Badge>
-              </td>
-              <td className='whitespace-nowrap px-4 py-2 text-right tabular-nums'>
-                {amount.toLocaleString('ko-KR')}원
-              </td>
-            </tr>
+              </TableCell>
+              <TableCell numeric>{amount.toLocaleString('ko-KR')}원</TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </Card>
   );
 }
