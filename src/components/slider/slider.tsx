@@ -61,7 +61,7 @@ export const Slider = forwardRef<HTMLSpanElement, SliderProps>(
         {...props}
         {...(isRange ? { ...name, role: 'group' } : null)}
         className={cn(
-          'relative flex h-9 w-full touch-none select-none items-center data-disabled:opacity-50',
+          'relative flex h-9 w-full cursor-pointer touch-none select-none items-center data-disabled:cursor-not-allowed data-disabled:opacity-50',
           className,
         )}
         disabled={disabled}
