@@ -2,6 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { type ComponentPropsWithoutRef, forwardRef } from 'react';
 import { cn } from '../../lib/cn';
 import { focusRing } from '../../lib/focus-ring';
+import { Spinner } from '../spinner/spinner';
 
 export const buttonVariants = cva(
   [
@@ -65,12 +66,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           )}
         >
           {loading ? (
-            <span
-              aria-hidden='true'
+            <Spinner
+              aria-hidden
               className={cn(
-                'absolute size-3.5 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none',
+                'absolute',
                 iconOnly ? 'inset-0 m-auto' : 'right-full mr-1.5',
               )}
+              size='sm'
             />
           ) : null}
           {loading && iconOnly ? (
