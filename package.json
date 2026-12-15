@@ -16,7 +16,8 @@
     "lint": "biome lint .",
     "format": "biome format --write .",
     "format:check": "biome format .",
-    "check": "biome check ."
+    "check": "biome check .",
+    "check:contrast": "node scripts/check-contrast.mjs"
   },
   "engines": {
     "node": ">=20"
