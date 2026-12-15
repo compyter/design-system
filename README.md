@@ -14,7 +14,7 @@ React, TypeScript, Storybook 기반의 개인용 디자인 시스템입니다.
 - 상태는 색과 글자를 함께 씁니다.
 
 전체 규칙과 색상 값은
-[범용 디자인 방향](docs/superpowers/specs/2026-12-15-universal-design-direction.md)에
+[범용 디자인 방향](docs/design-direction.md)에
 있습니다. Storybook의 `기반/디자인 토큰`에서 토큰을, `예시/주문 관리`에서
 컴포넌트를 조합한 화면을 볼 수 있습니다.
 
