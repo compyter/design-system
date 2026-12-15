@@ -21,7 +21,7 @@ const rules = [
       muted: ['foreground', 'muted-foreground'],
       primary: ['primary-foreground'],
       'primary-hover': ['primary-foreground'],
-      selected: ['selected-foreground'],
+      selected: ['selected-foreground', 'foreground', 'muted-foreground'],
       secondary: ['secondary-foreground'],
       'secondary-hover': ['secondary-foreground'],
       danger: ['danger-foreground'],

@@ -30,6 +30,7 @@ describe('checkContrast', () => {
       'light: muted-foreground on background',
       'light: muted-foreground on card',
       'light: muted-foreground on muted',
+      'light: muted-foreground on selected',
     ]);
   });
 
