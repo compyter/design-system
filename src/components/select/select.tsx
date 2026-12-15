@@ -40,7 +40,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
         {...fieldProps}
         className={cn(
           controlVariants({ invalid: isInvalid }),
-          'flex h-10 items-center justify-between gap-2 data-placeholder:text-muted-foreground',
+          'flex h-9 items-center justify-between gap-2 data-placeholder:text-muted-foreground',
           className,
         )}
         ref={ref}
@@ -67,7 +67,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
       <SelectPrimitive.Content
         {...props}
         className={cn(
-          'z-50 max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) max-w-(--radix-select-content-available-width) overflow-hidden rounded-md border border-border bg-card text-card-foreground shadow-md',
+          'z-50 max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) max-w-(--radix-select-content-available-width) overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-md',
           className,
         )}
         position='popper'
@@ -100,7 +100,7 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(
     <SelectPrimitive.Item
       {...props}
       className={cn(
-        'relative flex cursor-default select-none items-center rounded-sm py-2 pr-8 pl-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-muted',
+        'relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-8 pl-2 text-body outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-disabled:opacity-50 data-[state=checked]:bg-selected data-[state=checked]:text-selected-foreground data-[state=unchecked]:data-highlighted:bg-muted',
         className,
       )}
       ref={ref}

@@ -70,11 +70,8 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
           required,
         }}
       >
-        <div className={cn('grid gap-2', className)} ref={ref} {...props}>
-          <label
-            className='text-sm font-medium leading-none text-foreground'
-            htmlFor={controlId}
-          >
+        <div className={cn('grid gap-1.5', className)} ref={ref} {...props}>
+          <label className='text-label text-foreground' htmlFor={controlId}>
             {label}
             {required ? (
               <span aria-hidden='true' className='ml-1 text-danger'>
@@ -84,12 +81,15 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
           </label>
           {children}
           {hasDescription ? (
-            <p className='text-sm text-muted-foreground' id={descriptionId}>
+            <p
+              className='text-caption text-muted-foreground'
+              id={descriptionId}
+            >
               {description}
             </p>
           ) : null}
           {hasError ? (
-            <p className='text-sm text-danger' id={errorId} role='alert'>
+            <p className='text-caption text-danger' id={errorId} role='alert'>
               {error}
             </p>
           ) : null}

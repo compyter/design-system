@@ -20,7 +20,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {...fieldProps}
         className={cn(
           controlVariants({ invalid: isInvalid }),
-          'flex h-10',
+          'flex h-9',
           className,
         )}
         ref={ref}
