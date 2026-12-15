@@ -1,41 +1,77 @@
 @import "tailwindcss";
 
 :root {
-  --ds-background: oklch(1 0 0);
-  --ds-foreground: oklch(0.145 0 0);
-  --ds-card: oklch(1 0 0);
-  --ds-card-foreground: oklch(0.145 0 0);
-  --ds-primary: oklch(0.205 0 0);
-  --ds-primary-foreground: oklch(0.985 0 0);
-  --ds-secondary: oklch(0.97 0 0);
-  --ds-secondary-foreground: oklch(0.205 0 0);
-  --ds-muted: oklch(0.97 0 0);
-  --ds-muted-foreground: oklch(0.5 0 0);
-  --ds-danger: oklch(0.577 0.245 27.325);
-  --ds-danger-hover: oklch(0.52 0.23 27.325);
-  --ds-danger-foreground: oklch(0.985 0 0);
-  --ds-border: oklch(0.922 0 0);
-  --ds-input: oklch(0.922 0 0);
-  --ds-ring: oklch(0.5 0 0);
+  color-scheme: light;
+
+  --ds-background: #ffffff;
+  --ds-foreground: #1b1d20;
+  --ds-card: #ffffff;
+  --ds-card-foreground: #1b1d20;
+  --ds-muted: #f4f5f6;
+  --ds-muted-foreground: #5f656d;
+  --ds-border: #dfe2e5;
+  --ds-input: #868d95;
+
+  --ds-primary: #1d5fc4;
+  --ds-primary-hover: #174ea4;
+  --ds-primary-foreground: #ffffff;
+  --ds-selected: #e9f0fb;
+  --ds-selected-foreground: #184fa3;
+  --ds-ring: var(--ds-primary);
+
+  --ds-secondary: #e9ebed;
+  --ds-secondary-hover: #dcdfe3;
+  --ds-secondary-foreground: #1b1d20;
+
+  --ds-danger: #c4302b;
+  --ds-danger-hover: #a52722;
+  --ds-danger-foreground: #ffffff;
+  --ds-danger-subtle: #fcedec;
+  --ds-success: #1c7043;
+  --ds-success-subtle: #e8f4ed;
+  --ds-warning: #8a5a00;
+  --ds-warning-subtle: #fbf2df;
+
+  --ds-overlay: rgb(15 17 20 / 50%);
+  --ds-shadow-md: 0 1px 2px rgb(15 17 20 / 6%), 0 4px 12px rgb(15 17 20 / 10%);
+  --ds-shadow-lg: 0 2px 4px rgb(15 17 20 / 6%), 0 12px 32px rgb(15 17 20 / 16%);
 }
 
 .dark {
-  --ds-background: oklch(0.145 0 0);
-  --ds-foreground: oklch(0.985 0 0);
-  --ds-card: oklch(0.205 0 0);
-  --ds-card-foreground: oklch(0.985 0 0);
-  --ds-primary: oklch(0.922 0 0);
-  --ds-primary-foreground: oklch(0.205 0 0);
-  --ds-secondary: oklch(0.269 0 0);
-  --ds-secondary-foreground: oklch(0.985 0 0);
-  --ds-muted: oklch(0.269 0 0);
-  --ds-muted-foreground: oklch(0.708 0 0);
-  --ds-danger: oklch(0.704 0.191 22.216);
-  --ds-danger-hover: oklch(0.76 0.17 22.216);
-  --ds-danger-foreground: oklch(0.205 0 0);
-  --ds-border: oklch(1 0 0 / 15%);
-  --ds-input: oklch(1 0 0 / 20%);
-  --ds-ring: oklch(0.556 0 0);
+  color-scheme: dark;
+
+  --ds-background: #17191c;
+  --ds-foreground: #eceef0;
+  --ds-card: #1e2124;
+  --ds-card-foreground: #eceef0;
+  --ds-muted: #282c30;
+  --ds-muted-foreground: #a2a9b1;
+  --ds-border: #34393e;
+  --ds-input: #7c848d;
+
+  --ds-primary: #78a9f5;
+  --ds-primary-hover: #93bbf8;
+  --ds-primary-foreground: #0e1e38;
+  --ds-selected: #22324c;
+  --ds-selected-foreground: #a9c8fa;
+  --ds-ring: var(--ds-primary);
+
+  --ds-secondary: #343a40;
+  --ds-secondary-hover: #404750;
+  --ds-secondary-foreground: #eceef0;
+
+  --ds-danger: #f58a82;
+  --ds-danger-hover: #f8a39c;
+  --ds-danger-foreground: #3a1210;
+  --ds-danger-subtle: #43262a;
+  --ds-success: #74c796;
+  --ds-success-subtle: #1f3a2b;
+  --ds-warning: #ddb25c;
+  --ds-warning-subtle: #3d321c;
+
+  --ds-overlay: rgb(0 0 0 / 60%);
+  --ds-shadow-md: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 12px rgb(0 0 0 / 40%);
+  --ds-shadow-lg: 0 2px 4px rgb(0 0 0 / 30%), 0 12px 32px rgb(0 0 0 / 50%);
 }
 
 @theme inline {
@@ -43,24 +79,73 @@
   --color-foreground: var(--ds-foreground);
   --color-card: var(--ds-card);
   --color-card-foreground: var(--ds-card-foreground);
-  --color-primary: var(--ds-primary);
-  --color-primary-foreground: var(--ds-primary-foreground);
-  --color-secondary: var(--ds-secondary);
-  --color-secondary-foreground: var(--ds-secondary-foreground);
   --color-muted: var(--ds-muted);
   --color-muted-foreground: var(--ds-muted-foreground);
+  --color-border: var(--ds-border);
+  --color-input: var(--ds-input);
+  --color-primary: var(--ds-primary);
+  --color-primary-hover: var(--ds-primary-hover);
+  --color-primary-foreground: var(--ds-primary-foreground);
+  --color-selected: var(--ds-selected);
+  --color-selected-foreground: var(--ds-selected-foreground);
+  --color-ring: var(--ds-ring);
+  --color-secondary: var(--ds-secondary);
+  --color-secondary-hover: var(--ds-secondary-hover);
+  --color-secondary-foreground: var(--ds-secondary-foreground);
   --color-danger: var(--ds-danger);
   --color-danger-hover: var(--ds-danger-hover);
   --color-danger-foreground: var(--ds-danger-foreground);
-  --color-border: var(--ds-border);
-  --color-input: var(--ds-input);
-  --color-ring: var(--ds-ring);
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 5%);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+  --color-danger-subtle: var(--ds-danger-subtle);
+  --color-success: var(--ds-success);
+  --color-success-subtle: var(--ds-success-subtle);
+  --color-warning: var(--ds-warning);
+  --color-warning-subtle: var(--ds-warning-subtle);
+  --color-overlay: var(--ds-overlay);
+  --shadow-md: var(--ds-shadow-md);
+  --shadow-lg: var(--ds-shadow-lg);
+}
+
+@theme {
   --font-sans:
-    Inter, Pretendard, ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", sans-serif;
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui,
+    sans-serif;
+
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.4;
+  --text-title--letter-spacing: -0.01em;
+  --text-title--font-weight: 700;
+  --text-heading: 1rem;
+  --text-heading--line-height: 1.5;
+  --text-heading--font-weight: 600;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.5;
+  --text-label--font-weight: 500;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 400;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+}
+
+@layer base {
+  body {
+    background-color: var(--ds-background);
+    color: var(--ds-foreground);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --default-transition-duration: 0s;
+  }
 }
