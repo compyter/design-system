@@ -28,3 +28,11 @@ export function CheckIcon(props: IconProps) {
 export function MinusIcon(props: IconProps) {
   return <Icon {...props} d='M4 8h8' />;
 }
+
+export function ChevronDownIcon(props: IconProps) {
+  return <Icon {...props} d='m4 6 4 4 4-4' />;
+}
+
+export function ChevronUpIcon(props: IconProps) {
+  return <Icon {...props} d='m4 10 4-4 4 4' />;
+}
