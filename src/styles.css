@@ -145,6 +145,11 @@
 }
 
 @layer base {
+  button:not(:disabled),
+  label:has(button, input):not(:has(:disabled)) {
+    cursor: pointer;
+  }
+
   body {
     background-color: var(--ds-background);
     color: var(--ds-foreground);

@@ -100,7 +100,7 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(
     <SelectPrimitive.Item
       {...props}
       className={cn(
-        'relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-8 pl-2 text-body outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-disabled:opacity-50 data-[state=checked]:bg-selected data-[state=checked]:text-selected-foreground data-[state=unchecked]:data-highlighted:bg-muted',
+        'relative flex cursor-pointer select-none items-center rounded-sm py-1.5 pr-8 pl-2 text-body outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2 data-disabled:pointer-events-none data-disabled:opacity-50 data-[state=checked]:bg-selected data-[state=checked]:text-selected-foreground data-[state=unchecked]:data-highlighted:bg-muted',
         className,
       )}
       ref={ref}
