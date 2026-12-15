@@ -7,6 +7,8 @@ const surfaceText = [
   'danger',
   'success',
   'warning',
+  'primary',
+  'primary-hover',
 ];
 
 const rules = [
