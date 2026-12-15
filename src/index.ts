@@ -5,6 +5,8 @@ export * from './components/checkbox';
 export * from './components/dialog';
 export * from './components/form-field';
 export * from './components/input';
+export * from './components/progress';
 export * from './components/select';
+export * from './components/skeleton';
 export * from './components/spinner';
 export * from './components/textarea';

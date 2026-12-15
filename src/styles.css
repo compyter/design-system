@@ -131,6 +131,17 @@
   --radius-sm: 0.25rem;
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
+
+  --animate-progress: progress 1.4s ease-in-out infinite;
+
+  @keyframes progress {
+    from {
+      translate: -100%;
+    }
+    to {
+      translate: 300%;
+    }
+  }
 }
 
 @layer base {
